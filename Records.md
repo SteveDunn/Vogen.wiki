@@ -35,3 +35,7 @@ The `init` in the `Value` property should do all the same things that `From` doe
 * null checks if needed
 * run validation
 * run normalization
+
+## Need to do
+* check serialization
+* add in another permutation(s) for it
