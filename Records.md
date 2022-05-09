@@ -36,6 +36,11 @@ The `init` in the `Value` property should do all the same things that `From` doe
 * run validation
 * run normalization
 
+
+
 ## Need to do
 * check serialization
 * add in another permutation(s) for it
+* add tests for normalization that produces an invalid value
+* analyzer that analyzes the return value of the normalization method
+* add theories for sealed types
