@@ -1,3 +1,7 @@
+
+![image](https://user-images.githubusercontent.com/263416/178356159-02c7959c-b1e1-4ce5-9964-ae2751f0e641.png)
+
+
 How this documentation is organised:
 
 Tutorials - take you by the hand through a series of steps to create an application that uses Vogen. Start here if you’re new to Vogen. 
