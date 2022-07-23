@@ -3,6 +3,10 @@ Vogen supports records (`record class` and `record struct`). Things to note are:
 ## ToString
 Vogen overrides `ToString`. The implementation of `ToString` in `record` enumerates fields and properties which causes a problem in Vogen if the type is not initialized (for instance, if it's being converted or deserialized from JSON)
 
+Note that if you want to override `ToString` yourself, i.e. to override what the C# compiler generates **and** to override what Vogen generates, then seal the method (C# 10 onwards), e.g.
+
+`public override sealed string ToString() => "!!"`
+
 ## With
 Vogen supports `with`. However, Vogen generally just has one property, `Value`, but using `with` is still supported and will still run normalization and validation
 
