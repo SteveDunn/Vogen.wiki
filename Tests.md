@@ -24,7 +24,7 @@ These are mostly slow running snapshot tests. They are slow running because they
 * does it correctly generate a readonly struct with a LinqToDb converter
 * etc. etc.
 
-All tests run each each supported frameworks.
+All tests run each supported frameworks.
 
 # FAQ
 ## I want to add a test, where is the best place for it?
@@ -33,3 +33,14 @@ Most tests involve checking two, maybe three, things:
 * checking that source generated is as expected (so the snapshot tests in the main solution)
 * checking that behaviour of the change works as expected (so a test in the consumers solution)
 * (maybe) - if you added/changed behaviour (rather than just changing a template), then a unit test in the main solution
+
+## How do I run the **thorough** testing mode?
+
+As above, due to sheer number of variations/permutations, that there is a _thorough mode_ which exercises more scenarios. Running `.\build.ps1` or `.\test.ps1` runs the thorough tests. To run thorough tests in the IDE, open the `SnapshotTests.csproj` and remove the condition here:
+
+```xml
+<PropertyGroup Condition="'$(Thorough)'=='true'">
+    <DefineConstants>$(DefineConstants);THOROUGH</DefineConstants>
+</PropertyGroup>
+
+```
