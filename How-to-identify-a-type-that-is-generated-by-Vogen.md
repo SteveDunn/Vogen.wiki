@@ -93,7 +93,7 @@ public class VogenStronglyTypedIdTests
 }
 ```
 
-#Summary
+# Summary
 
 I think this is outside the scope of the library, but I imagine a large majority of Vogen users have some usecase where this will be helpful.
 
