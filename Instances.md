@@ -13,3 +13,7 @@ A type can have predefined 'instances'. For examples
 ```
 
 An `Instance` attribute is a name and value. The name can be any valid C# name, and the value can either be a value matching the underlying type, or a string that will be converted to the underlying type.
+
+For `DateTime`, the instance value _can_ be specified in ticks, although it's better to create them explicitly. When using ticks, the resulting value is a `DateTime` in UTC, i.e.
+
+`new DateTimeOffset([the ticks supplied], TimeSpan.Zero);`
