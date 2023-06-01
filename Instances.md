@@ -17,3 +17,5 @@ An `Instance` attribute is a name and value. The name can be any valid C# name, 
 For `DateTime`, the instance value _can_ be specified in ticks, although it's better to create them explicitly. When using ticks, the resulting value is a `DateTime` in UTC, i.e.
 
 `new DateTimeOffset([the ticks supplied], TimeSpan.Zero);`
+
+This may cause problems if you later serialize/deserialize
