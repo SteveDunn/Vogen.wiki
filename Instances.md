@@ -14,8 +14,19 @@ A type can have predefined 'instances'. For examples
 
 An `Instance` attribute is a name and value. The name can be any valid C# name, and the value can either be a value matching the underlying type, or a string that will be converted to the underlying type.
 
-For `DateTime`, the instance value _can_ be specified in ticks, although it's better to create them explicitly. When using ticks, the resulting value is a `DateTime` in UTC, i.e.
+## Special attention for dates and times
 
-`new DateTimeOffset([the ticks supplied], TimeSpan.Zero);`
+For `DateTime` and `DateTimeOffset`, the instance value can be:
 
-This may cause problems if you later serialize/deserialize
+```csharp
+[ValueObject(typeof(DateTime))]
+[Instance(name: "iso8601_1", value: "2022-12-13")]             // uses `.Parse` using `RoundTripKind` - will be a local date
+[Instance(name: "iso8601_2", value: "2022-12-13T13:14:15Z")]   // uses `.Parse` using `RoundTripKind`
+[Instance(name: "ticks_as_long", value: 638064864000000000L)]  // uses ticks as UTC
+[Instance(name: "ticks_as_int", value: 2147483647)]            // uses ticks as UTC
+public readonly partial struct DateTimeInstances
+{
+}
+```
+
+Even though you _can_ specify dates and times like this, it is probably better to specify them explicitly to avoid confusion
