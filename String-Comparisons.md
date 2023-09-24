@@ -1,3 +1,5 @@
+[DRAFT - not yet release] 
+
 It is possible to specify how to treat the comparison of Value Objects that wrap strings.
 
 In the `ValueObject` attribute, you can specify `stringComparison` parameter, which is one of:
