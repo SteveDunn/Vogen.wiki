@@ -1,0 +1,10 @@
+For classes and structs, Vogen generates a lot of boilerplate code. But for records, some of this boilerplate code is already generated. This page lists the differences between records (classes and structs) and non-record classes and structs.
+
+* the generated code for records have an `Init` on Value to support `with`, e.g. `var vo2 = vo1 with { Value = 42 }` - but initializing via this doesn't set the object as being initialized as this would promote the use of public constructor (even though the analyzer will still cause a compilation error)
+* the generated code for records still override `ToString` as the default enumerates fields, which we don't want
+* the generated code doesn't generate `GetHashCode()` as the default implementation does that (and it 
+* the generated code doesn't generate equals overloads, e.g `operator ==(vo1, vo2)`, and `operator ==(primitive, vo)`
+
+These choices were made during the initial implementation for records. With hindsight, it would be better to have more consistency between records and non-records. 
+
+Another consideration to come in C#12 is primary constructors for classes and they will fit in with Vogen.
