@@ -1,4 +1,18 @@
-Vogen supports records (`record class` and `record struct`). Things to note are:
+Vogen supports records (`record class` and `record struct`). 
+
+TL;DR: there are differences and it's best to stick to a class or struct rather than records as the benefits of records don't really apply to Vogen where a single primitive value is being wrapped and protected.
+
+For classes and structs, Vogen generates a lot of boilerplate code. But for records, some of this boilerplate code is already generated. This page lists the differences between records (classes and structs) and non-record classes and structs.
+
+Things to note are:
+
+## GetHashCode()
+The generated code doesn't generate GetHashCode() as the default implementation does that (and it
+
+## Equals
+.. for `Equals(vo left, vo right)` and `(vo left, primitive right)`
+
+The generated code doesn't generate equals overloads as this is generated automatically by the compiler.
 
 ## ToString
 Vogen overrides `ToString`. The implementation of `ToString` in `record` (`class` - not `struct`) enumerates fields and properties which causes a problem in Vogen if the type is not initialized (for instance, if it's being converted or deserialized from JSON)
@@ -55,3 +69,7 @@ The `init` in the `Value` property can only be used via the `with` mechanism (as
 * null checks if needed
 * run validation
 * run normalization
+
+These choices were made during the initial implementation for records. With hindsight, it would be better to have more consistency between records and non-records.
+
+Another consideration to come in C#12 is primary constructors for classes and they will fit in with Vogen.
