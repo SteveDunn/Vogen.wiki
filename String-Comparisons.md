@@ -1,6 +1,6 @@
 [DRAFT - not yet released] 
 
-It is possible to specify how to treat the comparison of Value Objects that wrap strings when using `GetHashCode` or `Equals`, and when specifying an `EqualityComparer` when using them as keys in a collection.
+It is possible to specify specific `StringComparer` types when comparing Value Objects that wrap strings.
 
 In the `ValueObject` attribute, you can specify the `stringComparison` parameter, which is one of:
 
