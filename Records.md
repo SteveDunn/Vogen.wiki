@@ -39,9 +39,7 @@ That compilation error is rather cryptic, so we'll improve the analyzer to spot 
 Primary constructors break Vogen's constraint of everything is created via the `From` method.
 
 ## `Value` property changes
-_(this is hidden from the API; users never **set** the Value property)_
-
-To support records, an `init` was added to the generated `Value` property.
+To support records, an `init` was added to the generated `Value` property which is hidden from the API as it's not intended for external use.
 
 This was required to support the `with` concept, e.g. given the following
 
@@ -72,4 +70,4 @@ The `init` in the `Value` property can only be used via the `with` mechanism (as
 
 These choices were made during the initial implementation for records. With hindsight, it would be better to have more consistency between records and non-records.
 
-Another consideration to come in C#12 is primary constructors for classes and they will fit in with Vogen.
+Another consideration to come in C# 12 is primary constructors for classes and they will fit in with Vogen.
