@@ -1,13 +1,13 @@
 Vogen supports records (`record class` and `record struct`). 
 
-TL;DR: there are differences and it's best to stick to a class or struct rather than records as the benefits of records don't really apply to Vogen where a single primitive value is being wrapped and protected.
+> **NOTE**: It is recommended to use a vanilla `class` or `struct` over records. The benefits of records don't really apply to Vogen as it's purpose is to wrap and protected a single primitive value.
 
 For classes and structs, Vogen generates a lot of boilerplate code. But for records, some of this boilerplate code is already generated. This page lists the differences between records (classes and structs) and non-record classes and structs.
 
 Things to note are:
 
 ## GetHashCode()
-The generated code doesn't generate GetHashCode() as the default implementation does that (and it
+The generated code doesn't generate GetHashCode() as the default implementation does that.
 
 ## Equals
 .. for `Equals(vo left, vo right)` and `(vo left, primitive right)`
