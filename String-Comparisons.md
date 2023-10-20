@@ -1,22 +1,52 @@
-[DRAFT - not yet released] 
+It is possible to generate `StringComparer` types for your Value Objects that wrap strings.
 
-It is possible to specify specific `StringComparer` types when comparing Value Objects that wrap strings.
-
-In the `ValueObject` attribute, you can specify the `stringComparison` parameter, which is one of:
+This is done by specifying the `stringComparers` parameter in either local or global config:
 
 ```
-    public enum StringComparisonGeneration
-    {
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Unspecified = -1,
-        CurrentCulture = 0,
-        CurrentCultureIgnoreCase = 1,
-        InvariantCulture = 2,
-        InvariantCultureIgnoreCase = 3,
-        Ordinal = 4,
-        OrdinalIgnoreCase = 5,
-    }
+[ValueObject<string>(stringComparers: StringComparersGeneration.Generate)]
+public partial class MyVo
+{
+}
 ```
+
+This parameter is an enum with options `Omit` and `Generate`. It defaults to `Omit`.
+
+If it's set to `Generate`, then it generates a bunch of comparers (`Ordinal`, `IgnoreCase` etc.) which can then be used in `Equals` or in collections, e.g.
+
+```
+        var left = MyVo.From("abc");
+        var right = MyVo.From("AbC");
+
+        var comparer = MyVo.Comparers.OrdinalIgnoreCase;
+
+        left.Equals(right, comparer).Should().BeTrue();
+```
+
+... and in a dictionary
+
+```
+        Dictionary<MyVo, int> d = new(MyVo.Comparers.OrdinalIgnoreCase);
+
+        MyVo key1Lower = MyVo.From("abc");
+        MyVo key2Mixed = MyVo.From("AbC");
+
+        d.Add(key1Lower, 1);
+        d.Should().ContainKey(key2Mixed);
+```
+
+Also generated is an `Equals` method that takes an `IEqualityComparer<>`:
+
+```
+public bool Equals(MyVo other, IEqualityComparer<MyVo> comparer)
+{
+    return comparer.Equals(this, other);
+}
+
+```
+
+
+
+
 
 As with strings, the Value Object itself doesn't change. `GetHashCode` is different for two objects with different strings if you don't specify a comparer.
 
