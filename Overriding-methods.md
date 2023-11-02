@@ -4,7 +4,13 @@ If you supply your own `GetHashCode()`, then Vogen won't generate it.
 
 ## Equals
 
-If you supply **any** override for any `Equals` methods, then Vogen won't generate any `Equals` methods, whether that be equals for the Value Object itself (e.g. `Equals(MyId myId)`, or equals for the underlying, e.g. `Equals(int underlying)`).
+You can override `Equals` for the Value Object itself (e.g. `Equals(MyId myId)`, or equals for the primitive, e.g. `Equals(int primitive)`).
+All other `Equals` methods are generated, e.g.
+
+* `Equals(ValueObject, IEqualityComparer)`
+* `Equals(primitive, IEqualityComparer)`
+* `Equals(stringPrimitive, StringComparer)`
+* `Equals(Object)` (structs only)
 
 ## ToString
 If you supply your own, Vogen won't generate one.
